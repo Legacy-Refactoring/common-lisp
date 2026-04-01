@@ -13,7 +13,12 @@ services:
       - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - ./seeder.sql:/docker-entrypoint-initdb.d/02-seeder.sql:ro
 
-  lang:
+  common-lisp:
+    image: clfoundation/sbcl:2.4.2
+    container_name: legacy_common_lisp
+    volumes:
+      - ./legacy.lisp:/app/legacy.lisp
+    command: sbcl --load /app/legacy.lisp --eval "(loop (sleep 1))"
 
 volumes:
   postgres_data:
